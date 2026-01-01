@@ -1,4 +1,4 @@
-namespace PurpleAlienCorp.Api.Options;
+namespace PurpleAlienCorp.Shared;
 
 public interface IOptionsBase
 { 
