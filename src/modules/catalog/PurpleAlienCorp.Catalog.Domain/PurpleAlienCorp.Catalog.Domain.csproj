@@ -6,4 +6,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\shared\PurpleAlienCorp.Shared.Domain\PurpleAlienCorp.Shared.Domain.csproj" />
+    </ItemGroup>
+
 </Project>

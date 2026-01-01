@@ -7,7 +7,16 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\..\shared\PurpleAlienCorp.Shared.Application\PurpleAlienCorp.Shared.Application.csproj" />
+      <ProjectReference Include="..\..\..\shared\PurpleAlienCorp.Shared.Domain\PurpleAlienCorp.Shared.Domain.csproj" />
+      <ProjectReference Include="..\PurpleAlienCorp.Catalog.Contracts\PurpleAlienCorp.Catalog.Contracts.csproj" />
       <ProjectReference Include="..\PurpleAlienCorp.Catalog.Domain\PurpleAlienCorp.Catalog.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="AutoMapper" Version="16.0.0" />
+      <PackageReference Include="MediatR" Version="14.0.0" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.1" />
     </ItemGroup>
 
 </Project>

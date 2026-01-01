@@ -1,0 +1,62 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: pac-mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "YourStrong@Passw0rd"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+      - ./docker/mssql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P $$MSSQL_SA_PASSWORD -Q \"SELECT 1\" -C || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  api-dev:
+    build:
+      context: .
+      dockerfile: src/PurpleAlienCorp.Api/Dockerfile
+    container_name: pac-api-dev
+    depends_on:
+      mssql:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__CatalogDbConnection: >
+        Server=mssql,1433;
+        Database=purple-alien-corp-catalog-dev-db;
+        User ID=sa;
+        Password=YourStrong@Passw0rd;
+        Encrypt=True;
+        TrustServerCertificate=True;
+    ports:
+      - "5001:8080"
+
+  api-test:
+    build:
+      context: .
+      dockerfile: src/PurpleAlienCorp.Api/Dockerfile
+    container_name: pac-api-test
+    depends_on:
+      mssql:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Test
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__CatalogDbConnection: >
+        Server=mssql,1433;
+        Database=purple-alien-corp-catalog-test-db;
+        User ID=sa;
+        Password=YourStrong@Passw0rd;
+        Encrypt=True;
+        TrustServerCertificate=True;
+    ports:
+      - "5002:8080"
+
+volumes:
+  mssql_data:
