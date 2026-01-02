@@ -175,9 +175,8 @@ The API supports versioning via URL path. Available versions: v1, v2
 |----------|--------|-------------|
 | `/api/v1/products` | GET | Get all products |
 | `/api/v1/products/{id}` | GET | Get product by ID |
+| `/api/v1/products/{id}` | PUT | Update product |
 | `/api/v2/products` | GET | Get paginated products |
-| `/api/v2/products/{id}` | GET | Get product by ID |
-| `/api/v2/products/{id}` | PUT | Update product |
 | `/health` | GET | Health check endpoint |
 
 ## Configuration
@@ -186,7 +185,7 @@ The API supports versioning via URL path. Available versions: v1, v2
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `ASPNETCORE_ENVIRONMENT` | Runtime environment | Development |
+| `ASPNETCORE_ENVIRONMENT` | Runtime environment | Development, Test |
 | `ASPNETCORE_URLS` | API binding URLs | http://+:8080 (Docker) |
 
 ### Database Connection
