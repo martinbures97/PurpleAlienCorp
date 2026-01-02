@@ -29,7 +29,7 @@ builder.Services.AddCustomSwagger();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Test"))
 {
     app.UseCustomSwagger();
     await app.Services.ApplyMigrations();
