@@ -81,8 +81,9 @@ docker-compose up --build
 
 The services will be available at:
 - **Development API**: http://localhost:5001
+- **Development Swagger UI**: http://localhost:5001/swagger
 - **Test API**: http://localhost:5002
-- **Swagger UI**: http://localhost:5001/swagger
+- **Test Swagger UI**: http://localhost:5002/swagger
 - **SQL Server**: localhost:1433
 
 To stop the services:
